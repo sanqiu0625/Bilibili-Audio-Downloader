@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bilidown.ui.controller.VideoSelectionController"
+      spacing="0" styleClass="selection-root"
+      stylesheets="@../css/style.css">
+
+    <!-- 顶部信息栏 -->
+    <HBox styleClass="selection-header" alignment="CENTER_LEFT" spacing="16">
+        <padding><Insets top="14" right="20" bottom="14" left="20"/></padding>
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label fx:id="upNameLabel" text="UP主：--" styleClass="selection-up-name"/>
+            <Label fx:id="totalLabel"  text="共 0 个视频" styleClass="selection-total"/>
+        </VBox>
+        <VBox spacing="4" alignment="CENTER_RIGHT">
+            <Label text="音质" styleClass="combo-label"/>
+            <ComboBox fx:id="qualityCombo" prefWidth="130"/>
+        </VBox>
+        <VBox spacing="4" alignment="CENTER_RIGHT">
+            <Label text="格式" styleClass="combo-label"/>
+            <ComboBox fx:id="formatCombo" prefWidth="100"/>
+        </VBox>
+    </HBox>
+
+    <!-- 表格区域 -->
+    <TableView fx:id="videoTable" VBox.vgrow="ALWAYS" styleClass="selection-table">
+        <columns>
+            <TableColumn fx:id="checkCol"    text="选择"  prefWidth="55"  minWidth="55"  maxWidth="55"/>
+            <TableColumn fx:id="indexCol"    text="序号"  prefWidth="55"  minWidth="55"  maxWidth="55"/>
+            <TableColumn fx:id="titleCol"    text="标题"  prefWidth="420" minWidth="200"/>
+            <TableColumn fx:id="durationCol" text="时长"  prefWidth="80"  minWidth="80"  maxWidth="100"/>
+        </columns>
+        <placeholder>
+            <Label fx:id="tablePlaceholder" text="加载中..." styleClass="table-placeholder"/>
+        </placeholder>
+    </TableView>
+
+    <!-- 底部工具栏 -->
+    <HBox styleClass="selection-footer" alignment="CENTER_LEFT" spacing="12">
+        <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+
+        <!-- 左：批量选择 + 页码 -->
+        <Button fx:id="selectAllBtn" text="全选" styleClass="btn-secondary" onAction="#onSelectAll"/>
+        <Button fx:id="deselectAllBtn" text="取消全选" styleClass="btn-secondary" onAction="#onDeselectAll"/>
+        <Label fx:id="selectedCountLabel" text="已选 0 项" styleClass="selected-count"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- 中：分页 -->
+        <Button fx:id="prevPageBtn" text="上一页" styleClass="btn-secondary" onAction="#onPrevPage"/>
+        <Label fx:id="pageLabel" text="第 1 / 1 页" styleClass="page-label"/>
+        <Button fx:id="nextPageBtn" text="下一页" styleClass="btn-secondary" onAction="#onNextPage"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- 右：操作 -->
+        <Button text="加入下载队列" styleClass="btn-primary" onAction="#onAddToQueue"/>
+        <Button text="取消" styleClass="btn-secondary" onAction="#onCancel"/>
+    </HBox>
+
+</VBox>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bilidown.ui.controller.MainController"
+            stylesheets="@../css/style.css">
+
+    <!-- 顶部标题栏 -->
+    <top>
+        <HBox styleClass="header" alignment="CENTER_LEFT" spacing="12">
+            <padding><Insets top="16" right="24" bottom="16" left="24"/></padding>
+            <Label text="Bilibili 音频下载器" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusLabel" text="就绪" styleClass="status-label"/>
+        </HBox>
+    </top>
+
+    <!-- 主体内容 -->
+    <center>
+        <TabPane fx:id="mainTabPane" styleClass="main-tabs" tabClosingPolicy="UNAVAILABLE">
+
+            <!-- Tab 1: 解析下载 -->
+            <Tab text="解析下载">
+                <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+                    <VBox spacing="20" styleClass="tab-content">
+                        <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+                        <!-- 链接输入区 -->
+                        <VBox styleClass="card" spacing="12">
+                            <Label text="输入视频链接" styleClass="card-title"/>
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <TextField fx:id="urlField"
+                                           promptText="粘贴 Bilibili 视频 / 合集 / UP主空间链接..."
+                                           styleClass="url-input"
+                                           HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="parseBtn" text="解析" styleClass="btn-primary"
+                                        onAction="#onParse"/>
+                            </HBox>
+                            <Label fx:id="parseResultLabel" text="" styleClass="parse-result" wrapText="true"/>
+                        </VBox>
+
+                        <!-- 下载设置 -->
+                        <VBox styleClass="card" spacing="12">
+                            <Label text="下载设置" styleClass="card-title"/>
+                            <GridPane hgap="16" vgap="10">
+                                <columnConstraints>
+                                    <ColumnConstraints minWidth="80" prefWidth="100"/>
+                                    <ColumnConstraints hgrow="ALWAYS"/>
+                                    <ColumnConstraints minWidth="80" prefWidth="100"/>
+                                    <ColumnConstraints hgrow="ALWAYS"/>
+                                </columnConstraints>
+                                <Label text="音质：" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <ComboBox fx:id="qualityCombo" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                          maxWidth="Infinity"/>
+                                <Label text="格式：" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                                <ComboBox fx:id="formatCombo" GridPane.columnIndex="3" GridPane.rowIndex="0"
+                                          maxWidth="Infinity"/>
+                            </GridPane>
+                        </VBox>
+
+                        <!-- 解析结果预览 -->
+                        <VBox fx:id="previewBox" styleClass="card" spacing="12" managed="false" visible="false">
+                            <Label text="解析结果" styleClass="card-title"/>
+                            <VBox fx:id="videoInfoBox" spacing="8"/>
+                            <HBox spacing="12" alignment="CENTER_RIGHT">
+                                <Button text="加入下载" styleClass="btn-primary" onAction="#onAddToQueue"/>
+                                <Button text="清除" styleClass="btn-secondary" onAction="#onClearPreview"/>
+                            </HBox>
+                        </VBox>
+
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- Tab 2: 任务管理 -->
+            <Tab text="任务管理">
+                <fx:include fx:id="taskPane" source="tasks.fxml"/>
+            </Tab>
+
+            <!-- Tab 3: 设置 -->
+            <Tab text="设置">
+                <fx:include fx:id="settingsPane" source="settings.fxml"/>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bilidown.ui.controller.TaskController"
+      styleClass="tab-content" spacing="12">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <!-- 操作栏 -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="下载任务" styleClass="card-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="全部暂停" styleClass="btn-secondary" onAction="#onPauseAll"/>
+        <Button text="全部继续" styleClass="btn-secondary" onAction="#onResumeAll"/>
+        <Button text="清除已完成" styleClass="btn-secondary" onAction="#onClearCompleted"/>
+    </HBox>
+
+    <!-- 任务列表 -->
+    <TableView fx:id="taskTable" VBox.vgrow="ALWAYS" styleClass="task-table">
+        <columns>
+            <TableColumn fx:id="titleCol" text="标题" prefWidth="300" minWidth="200"/>
+            <TableColumn fx:id="authorCol" text="UP主" prefWidth="120" minWidth="80"/>
+            <TableColumn fx:id="statusCol" text="状态" prefWidth="80" minWidth="60"/>
+            <TableColumn fx:id="progressCol" text="进度" prefWidth="160" minWidth="120"/>
+            <TableColumn fx:id="speedCol" text="速度" prefWidth="100" minWidth="80"/>
+            <TableColumn fx:id="formatCol" text="格式" prefWidth="60" minWidth="50"/>
+            <TableColumn fx:id="actionCol" text="操作" prefWidth="160" minWidth="140"/>
+        </columns>
+        <placeholder>
+            <Label text="暂无下载任务，请在「解析下载」页面添加" styleClass="empty-label"/>
+        </placeholder>
+    </TableView>
+
+    <!-- 统计信息 -->
+    <HBox spacing="20" alignment="CENTER_LEFT" styleClass="stats-bar">
+        <Label fx:id="totalLabel" text="共 0 个任务"/>
+        <Label fx:id="downloadingLabel" text="下载中 0"/>
+        <Label fx:id="completedLabel" text="已完成 0"/>
+        <Label fx:id="failedLabel" text="失败 0"/>
+    </HBox>
+
+</VBox>

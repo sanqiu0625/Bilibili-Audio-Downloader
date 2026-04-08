@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bilidown.ui.controller.SettingsController"
+            fitToWidth="true">
+
+    <VBox spacing="20" styleClass="tab-content">
+        <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+        <!-- 下载设置 -->
+        <VBox styleClass="card" spacing="14">
+            <Label text="下载设置" styleClass="card-title"/>
+
+            <GridPane hgap="16" vgap="12">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120" prefWidth="140"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="80" prefWidth="80"/>
+                </columnConstraints>
+
+                <Label text="下载目录：" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="downloadPathField" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                           promptText="选择下载目录..." GridPane.hgrow="ALWAYS"/>
+                <Button text="浏览..." GridPane.columnIndex="2" GridPane.rowIndex="0"
+                        styleClass="btn-secondary" onAction="#onBrowsePath"/>
+
+                <Label text="默认音质：" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="defaultQualityCombo" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                          maxWidth="200"/>
+
+                <Label text="默认格式：" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <ComboBox fx:id="defaultFormatCombo" GridPane.columnIndex="1" GridPane.rowIndex="2"
+                          maxWidth="200"/>
+
+                <Label text="下载线程数：" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <HBox GridPane.columnIndex="1" GridPane.rowIndex="3" spacing="12" alignment="CENTER_LEFT">
+                    <Spinner fx:id="threadSpinner" min="1" max="8" initialValue="3" editable="true"
+                             prefWidth="80"/>
+                    <Label text="（1-8个线程）" styleClass="hint-label"/>
+                </HBox>
+
+                <Label text="失败重试次数：" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <Spinner fx:id="retrySpinner" min="1" max="10" initialValue="3" editable="true"
+                         prefWidth="80" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+            </GridPane>
+        </VBox>
+
+        <!-- FFmpeg 设置 -->
+        <VBox styleClass="card" spacing="14">
+            <Label text="FFmpeg 设置" styleClass="card-title"/>
+
+            <GridPane hgap="16" vgap="12">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120" prefWidth="140"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="80" prefWidth="80"/>
+                </columnConstraints>
+
+                <Label text="FFmpeg 路径：" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="ffmpegPathField" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                           promptText="ffmpeg（系统PATH 或 完整路径）"/>
+                <Button text="检测" GridPane.columnIndex="2" GridPane.rowIndex="0"
+                        styleClass="btn-secondary" onAction="#onCheckFfmpeg"/>
+
+                <Label fx:id="ffmpegStatusLabel" text="" styleClass="hint-label"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            </GridPane>
+        </VBox>
+
+        <!-- Cookie 设置 -->
+        <VBox styleClass="card" spacing="14">
+            <Label text="Bilibili Cookie（可选，用于获取更高音质）" styleClass="card-title"/>
+            <TextArea fx:id="cookieArea" promptText="粘贴浏览器 Cookie 字符串..."
+                      prefRowCount="4" wrapText="true" styleClass="cookie-area"/>
+            <Label text="提示：在浏览器登录B站后，F12 → Network → 任意请求 → Request Headers → Cookie"
+                   styleClass="hint-label" wrapText="true"/>
+        </VBox>
+
+        <!-- 保存按钮 -->
+        <HBox alignment="CENTER_RIGHT" spacing="12">
+            <Button text="重置默认" styleClass="btn-secondary" onAction="#onReset"/>
+            <Button text="保存设置" styleClass="btn-primary" onAction="#onSave"/>
+        </HBox>
+
+    </VBox>
+</ScrollPane>
